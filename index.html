@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHINING COACHING CLASSES, HARNATAND — Management Portal (Class 7th–12th)</title>
+    <title>SAVITRI INSTITUTE — Student, Fee, Attendance &amp; Expenditure Portal</title>
     <style>
         /* =========================================================
-           1. RESET, DESIGN TOKENS & SYSTEM TYPOGRAPHY (OFFLINE SAFE)
+           1. RESET, DESIGN TOKENS & SYSTEM TYPOGRAPHY
            ========================================================= */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -16,7 +16,7 @@
         }
 
         :root {
-            --bg-page: #f4f6fb;
+            --bg-page: #f1f5f9;
             --bg-card: #ffffff;
             --bg-subtle: #f8fafc;
             --border-color: #e2e8f0;
@@ -35,12 +35,12 @@
             --rose-soft: #fff1f2;
             --purple: #7c3aed;
             --purple-soft: #f5f3ff;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-            --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 16px 32px -8px rgba(15, 23, 42, 0.14);
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 18px 36px -8px rgba(15, 23, 42, 0.16);
             --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 22px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
         }
 
         body {
@@ -78,8 +78,8 @@
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             box-shadow: var(--shadow-sm);
         }
@@ -101,15 +101,15 @@
         }
 
         .brand-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 13px;
-            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.32);
             flex-shrink: 0;
             overflow: hidden;
         }
@@ -122,14 +122,14 @@
         }
 
         .brand-title {
-            font-size: 1.08rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--text-main);
         }
 
         .edit-icon-btn {
             padding: 4px 7px;
-            border-radius: 6px;
+            border-radius: 7px;
             color: var(--text-muted);
             background: var(--bg-subtle);
             display: inline-flex;
@@ -143,9 +143,9 @@
         }
 
         .brand-subtitle {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .nav-tabs {
@@ -154,15 +154,15 @@
             align-items: center;
             gap: 4px;
             background: #f1f5f9;
-            padding: 4px;
+            padding: 5px;
             border-radius: 14px;
             border: 1px solid var(--border-color);
         }
 
         .nav-btn {
-            padding: 7px 11px;
+            padding: 8px 12px;
             border-radius: 10px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-secondary);
             display: inline-flex;
@@ -220,7 +220,7 @@
 
         .btn-sm {
             padding: 6px 11px;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             border-radius: 9px;
         }
 
@@ -320,32 +320,11 @@
             font-weight: 700;
         }
 
-        .badge-emerald {
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1px solid #a7f3d0;
-        }
-
-        .badge-amber {
-            background: var(--amber-soft);
-            color: #b45309;
-            border: 1px solid #fde68a;
-        }
-
-        .badge-indigo {
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-
-        .badge-purple {
-            background: var(--purple-soft);
-            color: var(--purple);
-        }
-
-        .badge-rose {
-            background: var(--rose-soft);
-            color: var(--rose);
-        }
+        .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid #a7f3d0; }
+        .badge-amber { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+        .badge-indigo { background: var(--primary-soft); color: var(--primary); }
+        .badge-purple { background: var(--purple-soft); color: var(--purple); }
+        .badge-rose { background: var(--rose-soft); color: var(--rose); }
 
         @keyframes teacherLeaveBlink {
             0%, 100% {
@@ -386,17 +365,80 @@
         }
 
         /* =========================================================
-           4. LAYOUT SECTIONS, KPI GRID & SQUARE CLASS CARDS
+           4. ATTRACTIVE WELCOME BANNER & QUICK ACTIONS (EASY UI)
            ========================================================= */
         main.container {
-            padding-top: 24px;
-            padding-bottom: 48px;
+            padding-top: 22px;
+            padding-bottom: 52px;
         }
 
         .section-stack {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 22px;
+        }
+
+        .hero-welcome-banner {
+            background: linear-gradient(135deg, #312e81 0%, #4f46e5 52%, #0284c7 100%);
+            border-radius: var(--radius-xl);
+            padding: 22px 24px;
+            color: #ffffff;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-welcome-banner::after {
+            content: "";
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .hero-quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .quick-action-tile {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .quick-action-tile:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .qa-emoji {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
         }
 
         .kpi-grid {
@@ -525,7 +567,7 @@
             width: 100px;
             height: 100px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             pointer-events: none;
         }
 
@@ -604,14 +646,14 @@
             width: 32px;
             height: 32px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.22);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .sq-pill {
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.24);
             padding: 2px 8px;
             border-radius: 999px;
             font-size: 0.68rem;
@@ -620,12 +662,12 @@
 
         .sq-sub {
             font-size: 0.68rem;
-            opacity: 0.9;
+            opacity: 0.92;
             font-weight: 600;
         }
 
         .sq-title {
-            font-size: 1.3rem;
+            font-size: 1.32rem;
             font-weight: 800;
             line-height: 1.15;
             margin-top: 2px;
@@ -642,7 +684,7 @@
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -913,7 +955,7 @@
         }
 
         .modal-hero {
-            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             padding: 20px 22px;
             position: relative;
@@ -982,7 +1024,7 @@
             position: fixed;
             inset: 0;
             z-index: 100;
-            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            background: linear-gradient(135deg, #0f172a, #312e81);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -994,7 +1036,7 @@
             border-radius: 24px;
             padding: 28px 24px;
             width: 100%;
-            max-width: 400px;
+            max-width: 410px;
             text-align: center;
             box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
         }
@@ -1016,7 +1058,7 @@
             height: 64px;
             margin: 0 auto 10px;
             border-radius: 16px;
-            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             display: flex;
             align-items: center;
@@ -1079,6 +1121,7 @@
 
         @media (max-width: 1024px) {
             .kpi-grid,
+            .hero-quick-actions,
             .salary-summary-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -1092,6 +1135,7 @@
 
         @media (max-width: 600px) {
             .kpi-grid,
+            .hero-quick-actions,
             .cards-grid,
             .bio-grid,
             .form-grid,
@@ -1133,34 +1177,33 @@
 </head>
 <body>
     <!-- =========================================================
-         ADMIN LOCK SCREEN (SECURITY OVERLAY)
+         ADMIN LOCK SCREEN (EASY 1-TAP & PIN UNLOCK)
          ========================================================= -->
     <div id="adminLockScreen" class="lock-screen-overlay">
         <div class="lock-card">
-            <span class="lock-badge">🔒 LICENSED COACHING ERP PORTAL</span>
+            <span class="lock-badge">🔒 SAVITRI INSTITUTE — OFFICIAL PORTAL</span>
             <div class="lock-logo">
-                <img id="lockScreenLogoImg" class="lock-logo-img hidden" alt="Coaching Logo">
-                <span id="lockScreenDefaultSvg" style="font-size:1.8rem;">🎓</span>
+                <img id="lockScreenLogoImg" class="lock-logo-img hidden" alt="Institute Logo">
+                <span id="lockScreenDefaultSvg" style="font-size:1.9rem;">🏛️</span>
             </div>
-            <h2 id="lockScreenInstituteName" style="font-size:1.25rem; font-weight:800; color:#0f172a;">SHINING COACHING CLASSES</h2>
-            <p id="lockScreenTagline" style="font-size:0.76rem; color:#64748b; margin-top:3px;">Harnatand • Class 7th to 12th (Boys &amp; Girls Sec A &amp; B)</p>
+            <h2 id="lockScreenInstituteName" style="font-size:1.35rem; font-weight:800; color:#0f172a;">SAVITRI INSTITUTE</h2>
+            <p id="lockScreenTagline" style="font-size:0.78rem; color:#64748b; margin-top:3px;">Smart Coaching Management • Class 7th to 12th</p>
 
             <div class="demo-pin-hint">
-                Admin Login Required — Enter PIN/Password to unlock records<br>
-                <strong style="color:var(--primary);">Default PIN: 1234</strong>
+                Admin Login — Enter PIN (<strong>1234</strong>) या नीचे सीधे <strong>Quick Unlock</strong> दबाएं
             </div>
 
-            <form onsubmit="unlockAdminPortal(event)" style="display:flex; flex-direction:column; gap:10px;">
-                <input type="password" id="adminPinInput" class="input-control" style="text-align:center; font-size:1.1rem; letter-spacing:4px; font-weight:800;" placeholder="••••" required>
-                <p id="lockErrorText" class="hidden" style="color:var(--rose); font-size:0.76rem; font-weight:700;">गलत पासवर्ड! कृपया सही Admin PIN दर्ज करें।</p>
-                <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">🔓 Unlock Coaching Dashboard</button>
-            </form>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <input type="tel" inputmode="numeric" id="adminPinInput" value="1234" class="input-control" style="text-align:center; font-size:1.15rem; letter-spacing:4px; font-weight:800;" placeholder="1234" onkeydown="if(event.key==='Enter'){unlockAdminPortal();}">
+                <p id="lockErrorText" class="hidden" style="color:var(--rose); font-size:0.76rem; font-weight:700;">गलत पासवर्ड! कृपया सही Admin PIN (1234) दर्ज करें।</p>
+                <button type="button" onclick="unlockAdminPortal()" class="btn btn-primary" style="width:100%; padding:12px; font-size:0.9rem;">🔓 Unlock Savitri Institute Dashboard</button>
+            </div>
 
             <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.7rem; color:#64748b;">
                 <span id="lockLicenseStatusText">Commercial Pro</span>
                 <div style="display:flex; gap:8px;">
                     <button type="button" onclick="resetPinToDefault()" style="color:#d97706; font-weight:800;">🔑 Reset PIN (1234)</button>
-                    <button type="button" onclick="openClientOnboardingWizard(true)" style="color:var(--primary); font-weight:800;">🚀 New Client</button>
+                    <button type="button" onclick="openClientOnboardingWizard()" style="color:var(--primary); font-weight:800;">🚀 Setup Info</button>
                 </div>
             </div>
         </div>
@@ -1175,31 +1218,30 @@
                 <div class="brand-box" onclick="switchView('dashboard')">
                     <div class="brand-icon">
                         <img id="headerLogoImg" class="brand-logo-img hidden" alt="Logo">
-                        <span id="headerDefaultSvg" style="font-size:1.35rem;">🎓</span>
+                        <span id="headerDefaultSvg" style="font-size:1.4rem;">🏛️</span>
                     </div>
                     <div>
                         <div class="brand-title-row">
-                            <h1 id="instituteTitleDisplay" class="brand-title">SHINING COACHING CLASSES</h1>
+                            <h1 id="instituteTitleDisplay" class="brand-title">SAVITRI INSTITUTE</h1>
                             <span id="headerLicenseBadge" class="license-pill">✓ Commercial Pro</span>
-                            <button type="button" class="edit-icon-btn" onclick="event.stopPropagation(); openInstituteEditModal()" title="Edit Coaching Details">✏️</button>
+                            <button type="button" class="edit-icon-btn" onclick="event.stopPropagation(); openInstituteEditModal()" title="Edit Institute Details">✏️</button>
                         </div>
-                        <p id="instituteSubtitleDisplay" class="brand-subtitle">Harnatand • Class 7th to 12th (Boys &amp; Girls Sec A &amp; B)</p>
+                        <p id="instituteSubtitleDisplay" class="brand-subtitle">Smart Coaching Management • Class 7th to 12th (Boys &amp; Girls)</p>
                     </div>
                 </div>
 
                 <nav class="nav-tabs">
                     <button type="button" id="nav-dashboard" class="nav-btn active" onclick="switchView('dashboard')">🏠 Home</button>
-                    <button type="button" id="nav-teachers" class="nav-btn" onclick="switchView('teachers')">👨‍🏫 Teachers <span id="nav-teacher-count" class="pill-count">4</span></button>
+                    <button type="button" id="nav-teachers" class="nav-btn" onclick="switchView('teachers')">👨‍🏫 Teachers <span id="nav-teacher-count" class="pill-count">0</span></button>
                     <button type="button" id="nav-attendance" class="nav-btn" onclick="switchView('attendance')">📋 हाजिरी</button>
                     <button type="button" id="nav-reminders" class="nav-btn" onclick="switchView('reminders')">🔔 Reminders <span id="nav-due-count" class="pill-count amber">0</span></button>
                     <button type="button" id="nav-expenses" class="nav-btn" onclick="switchView('expenses')">💸 खर्च (Expense)</button>
                     <button type="button" id="nav-excel" class="nav-btn" onclick="switchView('excel')">📊 Excel / CSV</button>
-                    <button type="button" id="nav-whitelabel" class="nav-btn" onclick="switchView('whitelabel')">🏷 White-Label</button>
+                    <button type="button" id="nav-whitelabel" class="nav-btn" onclick="switchView('whitelabel')">🏷 Branding &amp; PIN</button>
                 </nav>
 
                 <div class="header-actions">
-                    <button type="button" class="btn btn-soft-indigo btn-sm" onclick="openClientOnboardingWizard(false)">🚀 New Client Setup</button>
-                    <button type="button" id="cloudSyncHeaderBtn" class="btn btn-soft-emerald btn-sm" onclick="openCloudSyncModal()">☁️ Live Sync: Ready</button>
+                    <button type="button" id="cloudSyncHeaderBtn" class="btn btn-soft-emerald btn-sm" onclick="openCloudSyncModal()">☁️ Live Sync: savitri26</button>
                     <button type="button" class="btn btn-soft btn-sm" onclick="exportBackupJSON()">⬇ Backup</button>
                     <label class="btn btn-soft btn-sm" style="cursor:pointer;">
                         ⬆ Restore
@@ -1215,29 +1257,74 @@
          MAIN CONTENT VIEWS
          ========================================================= -->
     <main class="container">
-        <!-- VIEW 1: DASHBOARD -->
+        <!-- VIEW 1: ATTRACTIVE & EASY HOME DASHBOARD -->
         <div id="view-dashboard" class="section-stack">
-            <!-- 4 KPI Cards -->
+            <!-- Welcome Banner -->
+            <div class="hero-welcome-banner">
+                <div>
+                    <span style="background:rgba(255,255,255,0.2); padding:4px 12px; border-radius:999px; font-size:0.72rem; font-weight:800;">✨ SAVITRI INSTITUTE • DIGITAL OFFICE</span>
+                    <h2 id="heroWelcomeHeading" style="font-size:1.45rem; font-weight:800; margin-top:8px;">स्वागत है! Savitri Institute का पूरा हिसाब एक ही स्क्रीन पर</h2>
+                    <p style="font-size:0.82rem; opacity:0.92; margin-top:4px;">नीचे दिए गए आसान बटनों से नया छात्र जोड़ें, फीस जमा करें, हाजिरी लगाएं या महीने का खर्च लिखें — सभी फ़ोन पर अपने आप अपडेट होगा।</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; z-index:2;">
+                    <button type="button" class="btn" style="background:#ffffff; color:#312e81; font-weight:800;" onclick="openAddStudentModal('7th')">+ नया छात्र जोड़ें (Add Student)</button>
+                    <button type="button" class="btn" style="background:rgba(255,255,255,0.18); color:#ffffff; border:1px solid rgba(255,255,255,0.35);" onclick="openCloudSyncModal()">📲 Share Live Link</button>
+                </div>
+            </div>
+
+            <!-- 4 Super-Easy Quick Action Cards (So anyone can operate effortlessly) -->
+            <div class="hero-quick-actions">
+                <button type="button" class="quick-action-tile" onclick="openAddStudentModal('7th')">
+                    <div class="qa-emoji" style="background:var(--primary-soft); color:var(--primary);">➕</div>
+                    <div>
+                        <div style="font-size:0.88rem; font-weight:800; color:var(--text-main);">1. नया एडमिशन</div>
+                        <div style="font-size:0.73rem; color:var(--text-muted);">छात्र का नाम और फीस जोड़ें</div>
+                    </div>
+                </button>
+                <button type="button" class="quick-action-tile" onclick="switchView('attendance')">
+                    <div class="qa-emoji" style="background:var(--emerald-soft); color:var(--emerald-dark);">📋</div>
+                    <div>
+                        <div style="font-size:0.88rem; font-weight:800; color:var(--text-main);">2. आज की हाजिरी</div>
+                        <div style="font-size:0.73rem; color:var(--text-muted);">Present/Absent और WhatsApp अलर्ट</div>
+                    </div>
+                </button>
+                <button type="button" class="quick-action-tile" onclick="openAddExpenseModal()">
+                    <div class="qa-emoji" style="background:var(--amber-soft); color:var(--amber);">💸</div>
+                    <div>
+                        <div style="font-size:0.88rem; font-weight:800; color:var(--text-main);">3. खर्च लिखें</div>
+                        <div style="font-size:0.73rem; color:var(--text-muted);">किराया, बिजली, मार्कर आदि</div>
+                    </div>
+                </button>
+                <button type="button" class="quick-action-tile" onclick="switchView('reminders')">
+                    <div class="qa-emoji" style="background:var(--rose-soft); color:var(--rose);">🔔</div>
+                    <div>
+                        <div style="font-size:0.88rem; font-weight:800; color:var(--text-main);">4. बकाया फीस अलर्ट</div>
+                        <div style="font-size:0.73rem; color:var(--text-muted);">अभिभावक को हिंदी में भेजें</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- 4 Main KPI Cards -->
             <div class="kpi-grid">
                 <div class="kpi-card">
                     <div>
-                        <div class="kpi-label">Total Fee Collected</div>
+                        <div class="kpi-label">कुल जमा फीस (Collected)</div>
                         <div id="kpi-total-collected" class="kpi-value" style="color:var(--emerald-dark);">₹0</div>
-                        <div id="kpi-collection-percent" class="kpi-sub">0% expected</div>
+                        <div id="kpi-collection-percent" class="kpi-sub">0% of ₹0</div>
                     </div>
                     <div class="kpi-icon" style="background:var(--emerald-soft); color:var(--emerald-dark);">💰</div>
                 </div>
                 <div class="kpi-card clickable" onclick="switchView('reminders')">
                     <div>
-                        <div class="kpi-label">Pending Fee (बकाया)</div>
+                        <div class="kpi-label">बकाया फीस (Pending Due)</div>
                         <div id="kpi-total-pending" class="kpi-value" style="color:#b45309;">₹0</div>
-                        <div id="kpi-pending-students" class="kpi-sub">0 dues • Send Hindi Alert →</div>
+                        <div id="kpi-pending-students" class="kpi-sub">0 dues • रिमाइंडर भेजें →</div>
                     </div>
                     <div class="kpi-icon" style="background:var(--amber-soft); color:var(--amber);">⏳</div>
                 </div>
                 <div class="kpi-card clickable" onclick="switchView('attendance')">
                     <div>
-                        <div class="kpi-label">Total Students (<span id="kpi-year-label">2026</span>)</div>
+                        <div class="kpi-label">कुल छात्र (<span id="kpi-year-label">2026</span>)</div>
                         <div id="kpi-total-students" class="kpi-value" style="color:var(--primary);">0</div>
                         <div id="kpi-today-attendance" class="kpi-sub">Today Present: 0 / 0</div>
                     </div>
@@ -1245,20 +1332,20 @@
                 </div>
                 <div class="kpi-card clickable" onclick="switchView('teachers')">
                     <div>
-                        <div class="kpi-label">Teacher Salary Due (बाकी)</div>
+                        <div class="kpi-label">टीचर बाकी वेतन (Salary Due)</div>
                         <div id="kpi-teacher-due" class="kpi-value" style="color:var(--purple);">₹0</div>
-                        <div id="kpi-total-teachers" class="kpi-sub">0 Teachers • View Salary →</div>
+                        <div id="kpi-total-teachers" class="kpi-sub">0 Teachers • वेतन देखें →</div>
                     </div>
                     <div class="kpi-icon" style="background:var(--purple-soft); color:var(--purple);">👨‍🏫</div>
                 </div>
             </div>
 
-            <!-- Monthly & Yearly Expenditure + Net Profit Live Strip -->
-            <div class="panel" style="padding:16px 20px;">
+            <!-- Monthly & Yearly Expenditure + Net Balance Strip -->
+            <div class="panel" style="padding:18px 20px;">
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
                     <div>
                         <h3 class="section-title">💸 Coaching Expenditure &amp; Net Balance (महीना और साल का कुल खर्च)</h3>
-                        <p class="section-desc">इस महीने और पूरे साल (<span id="dash-exp-year-lbl">2026</span>) का कुल खर्च (किराया, बिजली, स्टेशनरी आदि) और शुद्ध बचत</p>
+                        <p class="section-desc">इस महीने और पूरे साल (<span id="dash-exp-year-lbl">2026</span>) का कुल खर्च और शुद्ध बचत</p>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button type="button" class="btn btn-amber btn-sm" onclick="openAddExpenseModal()">+ Add Expense (खर्च जोड़ें)</button>
@@ -1274,10 +1361,10 @@
                     <div class="mini-stat-box" style="background:var(--amber-soft); border-color:#fde68a;">
                         <span class="kpi-label" style="color:#b45309;">पूरे साल का खर्च (Yearly Expense)</span>
                         <div id="kpi-year-expense" style="font-size:1.25rem; font-weight:800; color:#b45309; margin-top:4px;">₹0</div>
-                        <div id="kpi-year-expense-sub" class="kpi-sub">Other Coaching Expenses</div>
+                        <div id="kpi-year-expense-sub" class="kpi-sub">Coaching Expenses</div>
                     </div>
                     <div class="mini-stat-box" style="background:var(--purple-soft); border-color:#ddd6fe;">
-                        <span class="kpi-label" style="color:var(--purple);">कुल खर्च + टीचर भुगतान (Total Outflow)</span>
+                        <span class="kpi-label" style="color:var(--purple);">कुल खर्च + टीचर भुगतान (Outflow)</span>
                         <div id="kpi-total-outflow" style="font-size:1.25rem; font-weight:800; color:var(--purple); margin-top:4px;">₹0</div>
                         <div class="kpi-sub">Expenses + Teacher Paid</div>
                     </div>
@@ -1289,12 +1376,12 @@
                 </div>
             </div>
 
-            <!-- Class Selection & Boys/Girls Wing Switcher -->
+            <!-- Class Selection (7th to 12th) -->
             <div>
                 <div class="section-header">
                     <div>
-                        <h2 class="section-title"><span class="title-accent"></span> Select Class (7th to 12th)</h2>
-                        <p class="section-desc">किसी भी कक्षा (7th से 12th) पर क्लिक करें — Boys/Girls अलग-अलग तथा Section A और Section B मिलेंगे</p>
+                        <h2 class="section-title"><span class="title-accent"></span> कक्षा चुनें — Select Class (7th to 12th)</h2>
+                        <p class="section-desc">किसी भी कक्षा कार्ड पर क्लिक करें — Boys/Girls बैच और Section A / Section B की पूरी लिस्ट खुलेगी</p>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button type="button" class="btn btn-emerald btn-sm" onclick="switchView('attendance')">📋 आज की हाजिरी</button>
@@ -1309,7 +1396,7 @@
                         <div id="homeYearButtonsGroup" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
                         <button type="button" class="btn btn-soft-indigo btn-sm" onclick="addNewAcademicYearPrompt()">+ Add Year</button>
                     </div>
-                    <span id="yearWiseComparisonBadge" class="badge badge-indigo">2026: 32 Students</span>
+                    <span id="yearWiseComparisonBadge" class="badge badge-indigo">2026: 0 Students</span>
                 </div>
 
                 <div class="batch-switcher-bar" style="margin-bottom:16px;">
@@ -1327,7 +1414,7 @@
                 <div class="panel-header">
                     <div>
                         <h3 class="section-title">📊 Class-Wise Fee Collection Summary (फीस कलेक्शन रिपोर्ट)</h3>
-                        <p class="section-desc">किस क्लास से कुल कितनी फीस जमा हुई और कितनी बकाया है, उसका पूरा हिसाब</p>
+                        <p class="section-desc">हर कक्षा की कुल फीस, जमा राशि और बकाया राशि का आसान चार्ट</p>
                     </div>
                     <button type="button" class="btn btn-emerald btn-sm" onclick="switchView('reminders')">💬 Send Hindi Fee Reminders</button>
                 </div>
@@ -1357,7 +1444,7 @@
                         <h3 class="section-title">💼 Teacher Salary &amp; Staff Status (शिक्षक वेतन एवं छुट्टी विवरण)</h3>
                         <p class="section-desc">मासिक कुल वेतन, भुगतान, एडवांस एवं छुट्टी पर चल रहे शिक्षकों की स्थिति</p>
                     </div>
-                    <button type="button" class="btn btn-purple btn-sm" onclick="switchView('teachers')">Manage Teachers →</button>
+                    <button type="button" class="btn btn-purple btn-sm" onclick="switchView('teachers')">+ Add / Manage Teachers →</button>
                 </div>
                 <div id="homeTeacherLeaveBanner" style="padding:0 20px;"></div>
                 <div id="homeTeacherSalarySummary" class="salary-summary-grid"></div>
@@ -1368,7 +1455,7 @@
         <div id="view-class-students" class="section-stack hidden">
             <div class="toolbar-bar">
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-soft btn-sm" onclick="switchView('dashboard')">← Back</button>
+                    <button type="button" class="btn btn-soft btn-sm" onclick="switchView('dashboard')">← Home</button>
                     <h2 id="selectedClassHeading" style="font-size:1.15rem; font-weight:800;">Class 7th Students</h2>
                     <span id="selectedClassBadge" class="badge badge-indigo">0 Students</span>
                 </div>
@@ -1383,7 +1470,6 @@
                 <button type="button" class="btn btn-primary btn-sm" onclick="openAddStudentModal(currentSelectedClass)">+ Add Student (<span id="addBtnClassLabel">Class 7th</span>)</button>
             </div>
 
-            <!-- Boys/Girls & Section A/B Filter Bar -->
             <div class="batch-switcher-bar">
                 <span style="font-size:0.75rem; font-weight:800; color:var(--primary);">YEAR:</span>
                 <select id="classYearSelect" class="input-control" style="padding:6px 10px; font-weight:800;" onchange="selectClassYear(this.value)"></select>
@@ -1397,7 +1483,6 @@
                 <button type="button" id="class-sec-B" class="section-btn" onclick="selectClassSection('B')">Section B</button>
             </div>
 
-            <!-- Class Fee Trio -->
             <div class="fee-trio">
                 <div class="stat-pill-card">
                     <div class="kpi-label">Class <span class="dyn-cls-lbl">7th</span> Expected Fee</div>
@@ -1542,10 +1627,8 @@
                 </div>
             </div>
 
-            <!-- Expense KPI Strip -->
             <div id="expenseSummaryKpiGrid" class="kpi-grid"></div>
 
-            <!-- Month-Wise Yearly Expenditure Breakdown Table -->
             <div class="panel">
                 <div class="panel-header">
                     <div>
@@ -1569,7 +1652,6 @@
                 </div>
             </div>
 
-            <!-- Detailed Expense Entries -->
             <div class="panel">
                 <div class="panel-header">
                     <h3 class="section-title">🧾 Detailed Expense Entries (खर्च की पूरी सूची)</h3>
@@ -1622,14 +1704,13 @@
             </div>
         </div>
 
-        <!-- VIEW 7: WHITE-LABEL BRANDING, LOGO & LICENSE -->
+        <!-- VIEW 7: BRANDING, LOGO & SECURITY PIN -->
         <div id="view-whitelabel" class="section-stack hidden">
             <div class="toolbar-bar">
                 <div>
-                    <h2 class="section-title">🏷 White-Label Branding, Logo &amp; Security PIN</h2>
-                    <p class="section-desc">अपने कोचिंग संस्थान का नाम, लोगो (Logo), पता, रसीद कोड और पासवर्ड बदलें</p>
+                    <h2 class="section-title">🏷 Savitri Institute Branding, Logo &amp; Security PIN</h2>
+                    <p class="section-desc">संस्थान का नाम, लोगो (Logo), पता, रसीद कोड और पासवर्ड बदलें</p>
                 </div>
-                <button type="button" class="btn btn-soft-indigo btn-sm" onclick="loadAll24DemoStudents()">🔄 Reload 32 Demo Students</button>
             </div>
 
             <div class="panel" style="padding:20px;">
@@ -1637,7 +1718,7 @@
                     <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--bg-subtle); padding:14px; border-radius:14px; border:1px solid var(--border-color);">
                         <div id="wlLogoPreviewBox" style="width:64px; height:64px; border-radius:14px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-weight:800; color:#64748b; overflow:hidden; border:1px solid #cbd5e1;">LOGO</div>
                         <div style="display:flex; flex-direction:column; gap:6px;">
-                            <strong style="font-size:0.88rem;">Coaching Institute Logo (Header, Login &amp; Receipts)</strong>
+                            <strong style="font-size:0.88rem;">Institute Logo (Header, Login &amp; Receipts)</strong>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <label class="btn btn-primary btn-sm" style="cursor:pointer;">
                                     📷 Upload Logo (PNG/JPG)
@@ -1650,7 +1731,7 @@
 
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Coaching Institute Name *</label>
+                            <label>Institute Name *</label>
                             <input type="text" id="wlInstituteName" class="input-control" required>
                         </div>
                         <div class="form-group">
@@ -1662,11 +1743,11 @@
                             <input type="text" id="wlDirectorName" class="input-control">
                         </div>
                         <div class="form-group">
-                            <label>Coaching Contact Mobile</label>
+                            <label>Contact Mobile</label>
                             <input type="text" id="wlInstitutePhone" class="input-control">
                         </div>
                         <div class="form-group full">
-                            <label>Coaching Address (Printed on Receipts)</label>
+                            <label>Institute Address (Printed on Receipts)</label>
                             <input type="text" id="wlInstituteAddress" class="input-control">
                         </div>
                         <div class="form-group">
@@ -1677,7 +1758,7 @@
                             <label>License Badge Label</label>
                             <select id="wlLicenseStatus" class="input-control">
                                 <option value="Active • Commercial Pro">Active • Commercial Pro</option>
-                                <option value="Official Coaching Portal">Official Coaching Portal</option>
+                                <option value="Official Institute Portal">Official Institute Portal</option>
                                 <option value="Lifetime Verified License">Lifetime Verified License</option>
                             </select>
                         </div>
@@ -1687,7 +1768,7 @@
                         </div>
                     </div>
                     <div style="display:flex; justify-content:flex-end;">
-                        <button type="submit" class="btn btn-primary">✓ Save White-Label Branding</button>
+                        <button type="submit" class="btn btn-primary">✓ Save Branding Details</button>
                     </div>
                 </form>
             </div>
@@ -1837,7 +1918,7 @@
                     </div>
                     <div class="form-group">
                         <label>Roll Number *</label>
-                        <input type="text" id="formStudentRoll" class="input-control" required placeholder="e.g. 1101">
+                        <input type="text" id="formStudentRoll" class="input-control" required placeholder="e.g. 701">
                     </div>
                     <div class="form-group">
                         <label>Parent Mobile / WhatsApp *</label>
@@ -2069,12 +2150,12 @@
     <div id="instituteNameModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('instituteNameModal')">
         <div class="modal-card sm">
             <div class="panel-header">
-                <h3 style="font-size:1rem; font-weight:800;">✏️ Edit Coaching Details</h3>
+                <h3 style="font-size:1rem; font-weight:800;">✏️ Edit Institute Details</h3>
                 <button type="button" class="edit-icon-btn" onclick="closeModal('instituteNameModal')">✕</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label>Coaching Institute Name</label>
+                    <label>Institute Name</label>
                     <input type="text" id="instituteNameInput" class="input-control">
                 </div>
                 <div class="form-group">
@@ -2086,7 +2167,7 @@
                     <input type="text" id="instituteDirectorInput" class="input-control">
                 </div>
                 <div class="form-group">
-                    <label>Coaching Address</label>
+                    <label>Institute Address</label>
                     <input type="text" id="instituteAddressInput" class="input-control">
                 </div>
                 <div class="form-group">
@@ -2106,76 +2187,7 @@
     </div>
 
     <!-- =========================================================
-         MODAL 6: NEW CLIENT ONBOARDING WIZARD
-         ========================================================= -->
-    <div id="clientOnboardingModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('clientOnboardingModal')">
-        <div class="modal-card">
-            <div class="modal-hero">
-                <button type="button" class="modal-close" onclick="closeModal('clientOnboardingModal')">✕</button>
-                <span class="sq-pill">🚀 COMMERCIAL RESELLER WIZARD</span>
-                <h3 style="font-size:1.25rem; font-weight:800; margin-top:6px;">Setup Software for a New Coaching Client</h3>
-                <p style="font-size:0.76rem; opacity:0.9;">30 सेकंड में किसी भी नए कोचिंग सेंटर के नाम से यह सॉफ्टवेयर तैयार करें</p>
-            </div>
-            <form onsubmit="completeClientOnboarding(event)" class="modal-body">
-                <div class="form-grid">
-                    <div class="form-group full">
-                        <label>Client's Coaching Institute Name *</label>
-                        <input type="text" id="wizCoachingName" class="input-control" required placeholder="e.g. SHINING COACHING CLASSES">
-                    </div>
-                    <div class="form-group">
-                        <label>Director / Owner Name *</label>
-                        <input type="text" id="wizDirectorName" class="input-control" required placeholder="e.g. Mr. Avinash Kumar">
-                    </div>
-                    <div class="form-group">
-                        <label>Coaching Contact Mobile *</label>
-                        <input type="tel" id="wizPhone" class="input-control" required placeholder="e.g. 9876543210">
-                    </div>
-                    <div class="form-group full">
-                        <label>Coaching Address *</label>
-                        <input type="text" id="wizAddress" class="input-control" required placeholder="e.g. Harnatand, West Champaran">
-                    </div>
-                    <div class="form-group">
-                        <label>Receipt Prefix *</label>
-                        <input type="text" id="wizPrefix" class="input-control" value="SCC-2026-" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Set Client Admin PIN *</label>
-                        <input type="text" id="wizAdminPin" class="input-control" value="1234" required>
-                    </div>
-                    <div class="form-group">
-                        <label>License Plan</label>
-                        <select id="wizLicensePlan" class="input-control">
-                            <option value="Active • Commercial Pro">Active • Commercial Pro (1 Year)</option>
-                            <option value="Lifetime Verified License">Lifetime Verified License</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Initial Data Mode</label>
-                        <select id="wizDataMode" class="input-control">
-                            <option value="clean">Start Fresh / Empty (For Real Client Entry)</option>
-                            <option value="demo">Keep 32 Demo Students (For Live Demo)</option>
-                        </select>
-                    </div>
-                </div>
-                <div style="display:flex; justify-content:flex-end; gap:8px;">
-                    <button type="button" class="btn btn-soft" onclick="closeModal('clientOnboardingModal')">Cancel</button>
-                    <button type="submit" class="btn btn-emerald">✓ Launch Branded Coaching App</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MODAL 7: MULTI-DEVICE CLOUD SYNC MODAL
+         MODAL 6: MULTI-DEVICE CLOUD SYNC MODAL
          ========================================================= -->
     <div id="cloudSyncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('cloudSyncModal')">
         <div class="modal-card sm">
-            <div class="modal-hero">
-                <button type="button" class="modal-close" onclick="closeModal('cloudSyncModal')">✕</button>
-                <span class="sq-pill">☁️ LIVE MULTI-DEVICE CLOUD SYNC</span>
-                <h3 style="font-size:1.2rem; font-weight:800; margin-top:6px;">सभी फोन और लैपटॉप पर एक ही डेटा</h3>
-                <p style="font-size:0.75rem; opacity:0.9;">एक ही Sync Link सभी टीचर्स के फोन पर खोलें — डेटा अपने आप सिंक होगा</p>
-            </div>
-            <div class="modal-body">
-                <div style="background:var(--emerald-soft); border:1px solid #a7f3d0; border-radius:12px; padding:12px; font-size:0.78rem;">
-                    <div>Status: <strong id="syncModalStatusTe
