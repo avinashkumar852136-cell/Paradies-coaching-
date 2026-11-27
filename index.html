@@ -925,7 +925,7 @@
         }
 
         /* =========================================================
-           6. MODALS, FORMS, LOCK SCREEN & TOASTS
+           6. MODALS, FORMS & TOASTS
            ========================================================= */
         .modal-backdrop {
             position: fixed;
@@ -1020,69 +1020,12 @@
             border: 1px solid var(--border-color);
         }
 
-        .lock-screen-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: linear-gradient(135deg, #0f172a, #312e81);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .lock-card {
-            background: #fff;
-            border-radius: 24px;
-            padding: 28px 24px;
-            width: 100%;
-            max-width: 410px;
-            text-align: center;
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-        }
-
-        .lock-badge {
-            display: inline-block;
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1px solid #a7f3d0;
-            font-size: 0.68rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-
-        .lock-logo {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 10px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .brand-logo-img,
-        .lock-logo-img {
+        .brand-logo-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             border-radius: inherit;
             display: block;
-        }
-
-        .demo-pin-hint {
-            background: var(--bg-subtle);
-            border: 1px dashed #cbd5e1;
-            border-radius: 12px;
-            padding: 10px;
-            font-size: 0.76rem;
-            color: var(--text-secondary);
-            margin: 14px 0;
         }
 
         .license-pill {
@@ -1177,39 +1120,6 @@
 </head>
 <body>
     <!-- =========================================================
-         ADMIN LOCK SCREEN (EASY 1-TAP & PIN UNLOCK)
-         ========================================================= -->
-    <div id="adminLockScreen" class="lock-screen-overlay">
-        <div class="lock-card">
-            <span class="lock-badge">🔒 SAVITRI INSTITUTE — OFFICIAL PORTAL</span>
-            <div class="lock-logo">
-                <img id="lockScreenLogoImg" class="lock-logo-img hidden" alt="Institute Logo">
-                <span id="lockScreenDefaultSvg" style="font-size:1.9rem;">🏛️</span>
-            </div>
-            <h2 id="lockScreenInstituteName" style="font-size:1.35rem; font-weight:800; color:#0f172a;">SAVITRI INSTITUTE</h2>
-            <p id="lockScreenTagline" style="font-size:0.78rem; color:#64748b; margin-top:3px;">Smart Coaching Management • Class 7th to 12th</p>
-
-            <div class="demo-pin-hint">
-                Admin Login — Enter PIN (<strong>1234</strong>) या नीचे सीधे <strong>Quick Unlock</strong> दबाएं
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:10px;">
-                <input type="tel" inputmode="numeric" id="adminPinInput" value="1234" class="input-control" style="text-align:center; font-size:1.15rem; letter-spacing:4px; font-weight:800;" placeholder="1234" onkeydown="if(event.key==='Enter'){unlockAdminPortal();}">
-                <p id="lockErrorText" class="hidden" style="color:var(--rose); font-size:0.76rem; font-weight:700;">गलत पासवर्ड! कृपया सही Admin PIN (1234) दर्ज करें।</p>
-                <button type="button" onclick="unlockAdminPortal()" class="btn btn-primary" style="width:100%; padding:12px; font-size:0.9rem;">🔓 Unlock Savitri Institute Dashboard</button>
-            </div>
-
-            <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.7rem; color:#64748b;">
-                <span id="lockLicenseStatusText">Commercial Pro</span>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" onclick="resetPinToDefault()" style="color:#d97706; font-weight:800;">🔑 Reset PIN (1234)</button>
-                    <button type="button" onclick="openClientOnboardingWizard()" style="color:var(--primary); font-weight:800;">🚀 Setup Info</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
          TOP APPLICATION HEADER & NAVIGATION
          ========================================================= -->
     <header class="app-header">
@@ -1237,7 +1147,7 @@
                     <button type="button" id="nav-reminders" class="nav-btn" onclick="switchView('reminders')">🔔 Reminders <span id="nav-due-count" class="pill-count amber">0</span></button>
                     <button type="button" id="nav-expenses" class="nav-btn" onclick="switchView('expenses')">💸 खर्च (Expense)</button>
                     <button type="button" id="nav-excel" class="nav-btn" onclick="switchView('excel')">📊 Excel / CSV</button>
-                    <button type="button" id="nav-whitelabel" class="nav-btn" onclick="switchView('whitelabel')">🏷 Branding &amp; PIN</button>
+                    <button type="button" id="nav-whitelabel" class="nav-btn" onclick="switchView('whitelabel')">🏷 Branding</button>
                 </nav>
 
                 <div class="header-actions">
@@ -1247,7 +1157,6 @@
                         ⬆ Restore
                         <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
                     </label>
-                    <button type="button" class="btn btn-dark btn-sm" onclick="lockAdminPortal()" title="Lock Portal">🔒 Lock</button>
                 </div>
             </div>
         </div>
@@ -1263,7 +1172,7 @@
             <div class="hero-welcome-banner">
                 <div>
                     <span style="background:rgba(255,255,255,0.2); padding:4px 12px; border-radius:999px; font-size:0.72rem; font-weight:800;">✨ SAVITRI INSTITUTE • DIGITAL OFFICE</span>
-                    <h2 id="heroWelcomeHeading" style="font-size:1.45rem; font-weight:800; margin-top:8px;">स्वागत है! Savitri Institute का पूरा हिसाब एक ही स्क्रीन पर</h2>
+                    <h2 id="heroWelcomeHeading" style="font-size:1.45rem; font-weight:800; margin-top:8px;">स्वागत है! SAVITRI INSTITUTE का पूरा हिसाब एक ही स्क्रीन पर</h2>
                     <p style="font-size:0.82rem; opacity:0.92; margin-top:4px;">नीचे दिए गए आसान बटनों से नया छात्र जोड़ें, फीस जमा करें, हाजिरी लगाएं या महीने का खर्च लिखें — सभी फ़ोन पर अपने आप अपडेट होगा।</p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; z-index:2;">
@@ -1272,7 +1181,7 @@
                 </div>
             </div>
 
-            <!-- 4 Super-Easy Quick Action Cards (So anyone can operate effortlessly) -->
+            <!-- 4 Super-Easy Quick Action Cards -->
             <div class="hero-quick-actions">
                 <button type="button" class="quick-action-tile" onclick="openAddStudentModal('7th')">
                     <div class="qa-emoji" style="background:var(--primary-soft); color:var(--primary);">➕</div>
@@ -1361,7 +1270,7 @@
                     <div class="mini-stat-box" style="background:var(--amber-soft); border-color:#fde68a;">
                         <span class="kpi-label" style="color:#b45309;">पूरे साल का खर्च (Yearly Expense)</span>
                         <div id="kpi-year-expense" style="font-size:1.25rem; font-weight:800; color:#b45309; margin-top:4px;">₹0</div>
-                        <div id="kpi-year-expense-sub" class="kpi-sub">Coaching Expenses</div>
+                        <div id="kpi-year-expense-sub" class="kpi-sub">Institute Expenses</div>
                     </div>
                     <div class="mini-stat-box" style="background:var(--purple-soft); border-color:#ddd6fe;">
                         <span class="kpi-label" style="color:var(--purple);">कुल खर्च + टीचर भुगतान (Outflow)</span>
@@ -1704,12 +1613,12 @@
             </div>
         </div>
 
-        <!-- VIEW 7: BRANDING, LOGO & SECURITY PIN -->
+        <!-- VIEW 7: BRANDING & LOGO -->
         <div id="view-whitelabel" class="section-stack hidden">
             <div class="toolbar-bar">
                 <div>
-                    <h2 class="section-title">🏷 Savitri Institute Branding, Logo &amp; Security PIN</h2>
-                    <p class="section-desc">संस्थान का नाम, लोगो (Logo), पता, रसीद कोड और पासवर्ड बदलें</p>
+                    <h2 class="section-title">🏷 Savitri Institute Branding &amp; Logo</h2>
+                    <p class="section-desc">संस्थान का नाम, लोगो (Logo), पता और रसीद कोड बदलें</p>
                 </div>
             </div>
 
@@ -1718,7 +1627,7 @@
                     <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--bg-subtle); padding:14px; border-radius:14px; border:1px solid var(--border-color);">
                         <div id="wlLogoPreviewBox" style="width:64px; height:64px; border-radius:14px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-weight:800; color:#64748b; overflow:hidden; border:1px solid #cbd5e1;">LOGO</div>
                         <div style="display:flex; flex-direction:column; gap:6px;">
-                            <strong style="font-size:0.88rem;">Institute Logo (Header, Login &amp; Receipts)</strong>
+                            <strong style="font-size:0.88rem;">Institute Logo (Header &amp; Receipts)</strong>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <label class="btn btn-primary btn-sm" style="cursor:pointer;">
                                     📷 Upload Logo (PNG/JPG)
@@ -1769,27 +1678,6 @@
                     </div>
                     <div style="display:flex; justify-content:flex-end;">
                         <button type="submit" class="btn btn-primary">✓ Save Branding Details</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="panel" style="padding:20px;">
-                <h3 style="font-size:1rem; font-weight:800; margin-bottom:12px;">🔑 Change Admin Login PIN</h3>
-                <form onsubmit="changeAdminPinForm(event)" class="form-grid">
-                    <div class="form-group">
-                        <label>Current PIN</label>
-                        <input type="password" id="currentPinInput" class="input-control" required placeholder="1234">
-                    </div>
-                    <div class="form-group">
-                        <label>New PIN (Min 4 digits)</label>
-                        <input type="password" id="newPinInput" class="input-control" required placeholder="••••">
-                    </div>
-                    <div class="form-group">
-                        <label>Confirm New PIN</label>
-                        <input type="password" id="confirmPinInput" class="input-control" required placeholder="••••">
-                    </div>
-                    <div class="form-group" style="justify-content:flex-end;">
-                        <button type="submit" class="btn btn-dark">Update PIN</button>
                     </div>
                 </form>
             </div>
@@ -2191,3 +2079,83 @@
          ========================================================= -->
     <div id="cloudSyncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('cloudSyncModal')">
         <div class="modal-card sm">
+            <div class="modal-hero">
+                <button type="button" class="modal-close" onclick="closeModal('cloudSyncModal')">✕</button>
+                <span class="sq-pill">☁️ SAVITRI INSTITUTE LIVE SYNC</span>
+                <h3 style="font-size:1.2rem; font-weight:800; margin-top:6px;">सभी फोन और लैपटॉप पर एक ही डेटा</h3>
+                <p style="font-size:0.75rem; opacity:0.9;">एक ही Sync Link सभी टीचर्स और अकाउंटेंट के फोन पर खोलें — डेटा अपने आप सिंक होगा</p>
+            </div>
+            <div class="modal-body">
+                <div style="background:var(--emerald-soft); border:1px solid #a7f3d0; border-radius:12px; padding:12px; font-size:0.78rem;">
+                    <div>Status: <strong id="syncModalStatusText" style="color:#166534;">Live Cloud Connected</strong></div>
+                    <div style="color:var(--text-muted); margin-top:2px;">Last Synced: <span id="syncModalLastTime">Just now</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cloud Room Code (सभी टीचर्स के लिए एक ही कोड)</label>
+                    <input type="text" id="syncRoomIdInput" class="input-control" value="savitri26" placeholder="e.g. savitri26">
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="saveAndConnectSyncRoom()">🔗 Connect Cloud Room</button>
+                    <button type="button" class="btn btn-emerald btn-sm" onclick="copySyncRoomLink()">📋 Copy Sync Link</button>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border-color);">
+                    <button type="button" class="btn btn-soft-indigo btn-sm" style="flex:1;" onclick="pushCloudDataNow(true)">⬆ Push My Data Now</button>
+                    <button type="button" class="btn btn-soft-emerald btn-sm" style="flex:1;" onclick="pullCloudDataNow(true)">⬇ Pull Latest Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 7: PRINTABLE FEE RECEIPT / TEACHER SALARY SLIP
+         ========================================================= -->
+    <div id="receiptPrintModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('receiptPrintModal')">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3 style="font-size:1rem; font-weight:800;">Print Receipt / Slip</h3>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨 Print Now</button>
+                    <button type="button" class="edit-icon-btn" onclick="closeModal('receiptPrintModal')">✕</button>
+                </div>
+            </div>
+            <div id="printableReceiptArea" style="padding:24px; background:#fff;"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 8: ADD / EDIT COACHING EXPENSE MODAL
+         ========================================================= -->
+    <div id="expenseFormModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('expenseFormModal')">
+        <div class="modal-card sm">
+            <div class="panel-header">
+                <h3 id="expenseFormTitle" style="font-size:1.05rem; font-weight:800;">💸 Add Expense (खर्च जोड़ें)</h3>
+                <button type="button" class="edit-icon-btn" onclick="closeModal('expenseFormModal')">✕</button>
+            </div>
+            <form id="expenseForm" onsubmit="saveExpenseForm(event)" class="modal-body">
+                <input type="hidden" id="formExpenseId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Date (तारीख) *</label>
+                        <input type="date" id="formExpenseDate" class="input-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (राशि ₹) *</label>
+                        <input type="number" id="formExpenseAmount" class="input-control" required min="1" placeholder="e.g. 2500">
+                    </div>
+                    <div class="form-group full">
+                        <label>Expense Category (खर्च का प्रकार) *</label>
+                        <select id="formExpenseCategory" class="input-control" required>
+                            <option value="Room Rent (किराया)">Room Rent (किराया)</option>
+                            <option value="Electricity & Internet (बिजली/नेट)">Electricity &amp; Internet (बिजली/नेट)</option>
+                            <option value="Stationery & Chalk/Marker">Stationery &amp; Chalk/Marker</option>
+                            <option value="Test Paper & Printing">Test Paper &amp; Printing</option>
+                            <option value="Maintenance & Cleaning">Maintenance &amp; Cleaning</option>
+                            <option value="Other Expense (अन्य खर्च)">Other Expense (अन्य खर्च)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Description / Note (खर्च का विवरण) *</label>
+                        <input type="text" id="formExpenseTitle" class="input-control" required placeholder="e.g. Monthly 
